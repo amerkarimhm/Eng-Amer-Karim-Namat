@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمط — مختبِر التعبيرات النمطية · Eng Amer Karim · AK125</title>
+<meta name="description" content="نمط: مختبِر regex من Eng Amer Karim (AK125). اكتب النمط والنص، وشوف كل المطابقات متظللة وعددها والمجموعات بتاعة كل مطابقة، مع خيارات g وi وm وس ورسالة خطأ واضحة للنمط الغلط.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="نمط — مختبِر التعبيرات النمطية · Eng Amer Karim · AK125">
+<meta property="og:description" content="النمط والنص، وكل مطابقة متظللة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f1115'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle' fill='%2322d3ee' font-family='monospace'%3E.*%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "نمط — مختبِر التعبيرات النمطية",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "Eng Amer Karim", "identifier": "AK125" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0f1115; --panel:#161a22; --panel2:#1c222c; --line:#2a323f;
+  --ink:#e6e9ef; --ink2:#c3cad6; --muted:#8b96a8;
+  --cyan:#22d3ee; --lime:#a3e635; --rose:#fb7185; --amber:#fbbf24;
+  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 520px at 88% -10%,#17222e 0%,var(--bg) 60%) fixed;
+  color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.26;font-weight:800;letter-spacing:-.4px}
+p{margin:0 0 1em}
+a{color:var(--cyan);text-decoration:none;border-bottom:2px solid rgba(34,211,238,.25)}
+a:hover{color:var(--lime);border-bottom-color:var(--lime)}
+.wrapnm{width:min(1060px,92vw);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--cyan);color:#06222a;padding:8px 14px;border-radius:10px;z-index:99;font-weight:900}
+.skip:focus{inset-inline-start:12px}
+
+header.site{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15.5px;color:var(--ink);border:0;white-space:nowrap}
+.brand .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#0e7490,#22d3ee);color:#06222a;font-family:var(--mono);font-size:15px;font-weight:900;
+  box-shadow:0 6px 16px rgba(34,211,238,.25)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.mainnav a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:9px;border:0;font-weight:700}
+nav.mainnav a:hover{background:#1c222c;color:var(--ink)}
+.sndbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:800;
+  padding:7px 12px;border-radius:10px;cursor:pointer}
+.sndbtn[aria-pressed="true"]{background:#0d2b33;border-color:#155e6b;color:var(--cyan)}
+
+.hero{padding:44px 0 16px;display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,48px)}
+.hero h1 span{color:var(--cyan)}
+.hero .lead{font-size:clamp(15px,1.7vw,17.5px);color:var(--muted);max-width:52ch;margin-bottom:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:900;font-size:14.5px;padding:12px 20px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--cyan);color:#06222a;
+  box-shadow:0 10px 24px rgba(34,211,238,.18)}
+.btn:hover{background:#67e8f9;transform:translateY(-1px)}
+.btn.ghost{background:var(--panel);color:var(--ink2);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--panel2);color:var(--cyan)}
+
+.scene{position:relative;background:#0b0e13;border:1px solid var(--line);border-radius:22px;padding:16px;overflow:hidden;
+  box-shadow:0 24px 54px -30px #000}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(300px 170px at 30% 120%,rgba(34,211,238,.18),transparent 70%)}
+.scene svg{display:block;width:100%;height:auto;position:relative}
+.scene .cap{position:relative;text-align:center;font-size:11.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.nm-hl{animation:nmPulse 2.8s ease-in-out infinite alternate}
+.nm-hl:nth-of-type(2){animation-delay:.5s}
+.nm-hl:nth-of-type(3){animation-delay:1s}
+@keyframes nmPulse{from{opacity:.45}to{opacity:1}}
+
+section{padding:28px 0}
+.sec-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(21px,2.6vw,28px);margin:0}
+.sec-head p{color:var(--muted);margin:0;font-size:14.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:0 18px 44px -36px #000}
+
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:11.5px;color:var(--muted);font-weight:900}
+input[type="text"],textarea{width:100%;font-family:var(--mono);font-size:14px;line-height:1.7;
+  padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#0b0e13;color:var(--ink);
+  direction:ltr;text-align:left;unicode-bidi:isolate}
+textarea{min-height:150px;resize:vertical;font-size:13px}
+input[type="text"]:focus,textarea:focus{outline:2px solid rgba(34,211,238,.3);border-color:#155e6b}
+.nm-flags{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--cyan)}
+.chk code{font-family:var(--mono);color:var(--cyan)}
+.nm-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mini{font:inherit;font-size:12.5px;font-weight:900;padding:8px 13px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink2);cursor:pointer}
+.mini:hover{background:#22303c;color:var(--cyan);border-color:#155e6b}
+.mini.spacer{margin-inline-start:auto}
+
+.nm-err{margin-top:12px;font-size:13px;font-weight:800;color:#fecdd3;background:#3b1220;border:1px solid #7f1d3a;
+  border-radius:10px;padding:10px 12px;display:none;font-family:var(--mono);direction:ltr;text-align:left;unicode-bidi:isolate}
+.nm-err.show{display:block}
+
+.nm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .k{font-size:11.5px;font-weight:900;color:var(--muted);margin-bottom:2px}
+.stat .v{font-family:var(--mono);font-size:24px;font-weight:900;color:var(--ink);line-height:1.2}
+.stat.hi{background:linear-gradient(135deg,#0d2b33,#12212b);border-color:#155e6b}
+.stat.hi .v{color:var(--cyan)}
+
+.nm-view{margin-top:16px;background:#0b0e13;border:1px solid var(--line);border-radius:14px;padding:14px;
+  font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word;
+  min-height:90px;color:var(--ink2)}
+.nm-view mark{background:#0e4a55;color:#a5f3fc;border-radius:4px;padding:1px 2px;box-shadow:inset 0 -2px 0 #22d3ee}
+.nm-view .ph{color:var(--muted)}
+
+.nm-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.nm-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.nm-item .ix{font-family:var(--mono);font-size:12px;font-weight:900;color:var(--cyan);text-align:center;
+  background:#0d2b33;border-radius:8px;padding:4px 0}
+.nm-item .mt{font-family:var(--mono);font-size:13px;color:var(--ink);word-break:break-word}
+.nm-item .gr{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:4px;direction:ltr;text-align:left}
+.nm-item .gr b{color:var(--lime);font-weight:900}
+.nm-empty{padding:20px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card2{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card2 h3{font-size:16px;margin-bottom:6px;color:var(--ink)}
+.card2 p,.card2 li{font-size:13.8px;color:var(--muted)}
+.card2 ul{margin:0;padding-inline-start:20px}
+.ak{font-family:var(--mono);font-weight:900;color:var(--cyan)}
+
+footer.site{border-top:1px solid var(--line);margin-top:24px;padding:22px 0 30px;background:#0b0e13}
+footer.site .frow{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+footer.site .fbrand{font-weight:900;font-size:14.5px;color:var(--ink)}
+footer.site .fmeta{font-size:12.5px;color:var(--muted)}
+footer.site nav{display:flex;gap:12px;flex-wrap:wrap}
+footer.site nav a{font-size:13px;font-weight:800;border:0;color:var(--muted)}
+footer.site nav a:hover{color:var(--cyan)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .scene{order:-1}
+  .nm-stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  nav.mainnav a{padding:6px 8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){ .nm-hl{animation:none} }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#test">تخطَّ إلى المختبِر</a>
+
+<header class="site">
+  <div class="wrapnm topbar">
+    <a class="brand" href="#top">
+      <span class="mark">.*</span>
+      <span>Eng Amer Karim<span><small>AK125 · نمط</small></span></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#test">المختبِر</a>
+      <a href="#matches">المطابقات</a>
+      <a href="#cheat">الرموز</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" aria-pressed="false" title="تشغيل أو كتم الصوت">🔇 الصوت</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrapnm" aria-labelledby="heroh">
+  <div>
+    <h1 id="heroh">النمط <span>والنص</span></h1>
+    <p class="lead">اكتب تعبير نمطي ونص، وشوف كل مطابقة متظللة في مكانها، وعدد المطابقات، والمجموعات اللي جواها. النمط الغلط بيطلعلك رسالة الخطأ بتاعته بدل ما الصفحة تتعطل.</p>
+    <div class="cta">
+      <a class="btn" href="#test">ابدأ التجربة</a>
+      <button class="btn ghost" id="sampleBtn" type="button">حمّل مثال جاهز</button>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 300 200" role="presentation">
+      <rect x="18" y="18" width="264" height="34" rx="9" fill="#0b0e13" stroke="#2a323f"/>
+      <text x="30" y="40" font-size="13" fill="#22d3ee" font-family="monospace" direction="ltr">/\d+/g</text>
+      <rect x="18" y="66" width="264" height="104" rx="10" fill="#0b0e13" stroke="#2a323f"/>
+      <text x="30" y="92" font-size="12" fill="#c3cad6" font-family="monospace" direction="ltr">order 42 total 1050</text>
+      <rect class="nm-hl" x="96" y="80" width="22" height="18" rx="4" fill="#0e4a55"/>
+      <text x="99" y="93" font-size="12" fill="#a5f3fc" font-family="monospace" direction="ltr">42</text>
+      <rect class="nm-hl" x="150" y="80" width="40" height="18" rx="4" fill="#0e4a55"/>
+      <text x="153" y="93" font-size="12" fill="#a5f3fc" font-family="monospace" direction="ltr">1050</text>
+      <text x="30" y="120" font-size="11" fill="#8b96a8" font-family="monospace" direction="ltr">match 1 → 42</text>
+      <text x="30" y="140" font-size="11" fill="#8b96a8" font-family="monospace" direction="ltr">match 2 → 1050</text>
+      <text x="30" y="160" font-size="11" fill="#a3e635" font-family="monospace" direction="ltr">2 matches</text>
+      <text x="150" y="192" font-size="10" text-anchor="middle" fill="#8b96a8" font-family="monospace" direction="rtl">كل مطابقة في مكانها</text>
+    </svg>
+    <div class="cap">النمط بيشتغل على النص، والمطابقة بتتظلل</div>
+  </div>
+</section>
+
+<section id="test" class="wrapnm" aria-labelledby="testh">
+  <div class="sec-head">
+    <h2 id="testh">المختبِر</h2>
+    <p>النمط من غير الشرطتين، والخيارات من تحت.</p>
+  </div>
+  <div class="panel">
+    <div class="fld">
+      <label for="patIn">النمط</label>
+      <input id="patIn" type="text" spellcheck="false" value="\d+" placeholder="مثال: \d+">
+    </div>
+    <div class="nm-flags">
+      <label class="chk"><input type="checkbox" id="fg"> <code>g</code> كل المطابقات</label>
+      <label class="chk"><input type="checkbox" id="fi"> <code>i</code> تجاهل حالة الحروف</label>
+      <label class="chk"><input type="checkbox" id="fm"> <code>m</code> متعدد السطور</label>
+      <label class="chk"><input type="checkbox" id="fs"> <code>s</code> النقطة تشمل السطر</label>
+    </div>
+    <div class="fld" style="margin-top:12px">
+      <label for="txtIn">النص</label>
+      <textarea id="txtIn" spellcheck="false">order 42 total 1050
+كود 7 وسعر 350</textarea>
+    </div>
+    <div class="nm-acts">
+      <button class="mini" id="runBtn" type="button">جرّب النمط</button>
+      <button class="mini" id="copyBtn" type="button">انسخ المطابقات</button>
+      <button class="mini spacer" id="clearBtn" type="button">فضّي</button>
+    </div>
+    <div class="nm-err" id="errBox"></div>
+    <div class="nm-stats">
+      <div class="stat hi"><div class="k">عدد المطابقات</div><div class="v" id="stCount">0</div></div>
+      <div class="stat"><div class="k">أطول مطابقة</div><div class="v" id="stLongest">0</div></div>
+      <div class="stat"><div class="k">مطابقات بمجموعات</div><div class="v" id="stGroups">0</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="matches" class="wrapnm" aria-labelledby="matchh">
+  <div class="sec-head">
+    <h2 id="matchh">المطابقات</h2>
+    <p>النص كله والمطابقات متظللة، وتحتها كل مطابقة بمكانها ومجموعاتها.</p>
+  </div>
+  <div class="panel">
+    <div class="nm-view" id="viewBox"><span class="ph">لسه مفيش نمط.</span></div>
+    <div class="nm-list" id="listBox"></div>
+    <p class="note" id="metaNote">العدّاد بيراعي خيار g؛ من غيره المطابقة الأولى بس هي اللي بتظهر.</p>
+  </div>
+</section>
+
+<section id="cheat" class="wrapnm" aria-labelledby="cheath">
+  <div class="sec-head">
+    <h2 id="cheath">الرموز</h2>
+    <p>الرموز اللي بتستخدمها أكتر، دوس على أي واحد يتحط في النمط.</p>
+  </div>
+  <div class="panel">
+    <div class="nm-list" id="cheatBox"></div>
+  </div>
+</section>
+
+<section id="about" class="wrapnm" aria-labelledby="abouth">
+  <div class="sec-head">
+    <h2 id="abouth">عن المشروع</h2>
+  </div>
+  <div class="grid2">
+    <div class="card2">
+      <h3>إيه اللي جواه</h3>
+      <ul>
+        <li>تشغيل أي تعبير نمطي على أي نص، وتظليل كل مطابقة في مكانها.</li>
+        <li>عدّاد المطابقات وأطول مطابقة وعدد المطابقات اللي فيها مجموعات.</li>
+        <li>قايمة كل مطابقة بمكانها (index) والمجموعات الملتقطة جواها.</li>
+        <li>أربع خيارات: g وi وm وs، ورسالة خطأ واضحة لو النمط غلط.</li>
+      </ul>
+    </div>
+    <div class="card2">
+      <h3>ملاحظات</h3>
+      <ul>
+        <li>النمط بيتنفّذ بمحرك المتصفح نفسه، فالنتيجة هي اللي هتشوفها في الكود.</li>
+        <li>المطابقة الفاضية (زي <span class="ak">a*</span>) بتتحسب وتتخطى من غير ما الصفحة تعلّق.</li>
+        <li>كل حاجة في المتصفح، والنص مش بيتبعت لأي مكان.</li>
+        <li>اختصارات: <span class="ak">Ctrl+Enter</span> يشغّل، <span class="ak">M</span> يكتم الصوت.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrapnm frow">
+    <div>
+      <div class="fbrand">Eng Amer Karim · <span class="ak">AK125</span></div>
+      <div class="fmeta">نمط · مختبِر التعبيرات النمطية · كل الحساب في المتصفح</div>
+    </div>
+    <nav>
+      <a href="#test">المختبِر</a>
+      <a href="#matches">المطابقات</a>
+      <a href="#cheat">الرموز</a>
+      <a href="#about">عن المشروع</a>
+      <a href="#top">فوق</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEY = "namat.v1";
+  var state = { muted: true };
+
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function flagsOf(o){
+    var f = "";
+    if (o.g) f += "g";
+    if (o.i) f += "i";
+    if (o.m) f += "m";
+    if (o.s) f += "s";
+    return f;
+  }
+  function run(pat, text, flags){
+    var out = { matches: [], error: null, flags: flags, ok: true };
+    if (!pat) return out;
+    var re;
+    try{
+      re = new RegExp(pat, flags);
+    }catch(e){
+      out.error = String(e && e.message ? e.message : e);
+      out.ok = false;
+      return out;
+    }
+    var m, guard = 0;
+    while ((m = re.exec(text)) !== null){
+      var groups = [];
+      for (var i = 1; i < m.length; i++) groups.push(m[i] === undefined ? null : m[i]);
+      out.matches.push({ index: m.index, value: m[0], length: m[0].length, groups: groups });
+      if (!re.global) break;
+      if (m[0] === "") re.lastIndex++;
+      if (++guard > 5000) break;
+    }
+    return out;
+  }
+  function highlight(text, matches){
+    var html = "", pos = 0;
+    for (var i = 0; i < matches.length; i++){
+      var m = matches[i];
+      if (m.index < pos) continue;
+      html += esc(text.slice(pos, m.index));
+      html += "<mark>" + (m.value === "" ? "&nbsp;" : esc(m.value)) + "</mark>";
+      pos = m.index + m.value.length;
+    }
+    html += esc(text.slice(pos));
+    return html || '<span class="ph">النص فاضي.</span>';
+  }
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  function beep(freq, dur, type, vol){
+    if (state.muted) return;
+    try{
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.value = vol == null ? 0.035 : vol;
+      o.connect(g); g.connect(actx.destination);
+      var t0 = actx.currentTime;
+      g.gain.setValueAtTime(g.gain.value, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.08));
+      o.start(t0); o.stop(t0 + (dur || 0.08));
+    }catch(e){}
+  }
+  var sndBtn = document.getElementById("sndBtn");
+  function paintSound(){
+    sndBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    sndBtn.textContent = state.muted ? "🔇 الصوت" : "🔊 الصوت";
+  }
+  sndBtn.addEventListener("click", function(){ state.muted = !state.muted; paintSound(); save(); beep(640, 0.09); });
+
+  function $(id){ return document.getElementById(id); }
+  function opt(){
+    return { g: $("fg").checked, i: $("fi").checked, m: $("fm").checked, s: $("fs").checked };
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        pat: $("patIn").value, txt: $("txtIn").value, f: opt(), muted: state.muted
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{ var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ beep(880, 0.07); }, function(){ beep(240, 0.08, "square"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); beep(880, 0.07);
+    }
+  }
+
+  /* ---------- render ---------- */
+  var last = null;
+  function render(){
+    var pat = $("patIn").value, txt = $("txtIn").value, f = opt();
+    var res = run(pat, txt, flagsOf(f));
+    last = res;
+
+    var errBox = $("errBox");
+    if (res.error){
+      errBox.textContent = "النمط غلط: " + res.error;
+      errBox.className = "nm-err show";
+    } else {
+      errBox.className = "nm-err";
+      errBox.textContent = "";
+    }
+
+    var longest = 0, withGroups = 0;
+    for (var i = 0; i < res.matches.length; i++){
+      if (res.matches[i].length > longest) longest = res.matches[i].length;
+      var gs = res.matches[i].groups;
+      for (var k = 0; k < gs.length; k++){ if (gs[k] !== null){ withGroups++; break; } }
+    }
+    $("stCount").textContent = res.matches.length;
+    $("stLongest").textContent = longest;
+    $("stGroups").textContent = withGroups;
+
+    $("viewBox").innerHTML = res.error ? '<span class="ph">النمط غلط، صحّحه وبعدين جرّب.</span>' : highlight(txt, res.matches);
+
+    var list = $("listBox");
+    if (res.error){
+      list.innerHTML = '<div class="nm-empty">مفيش مطابقات لأن النمط غلط.</div>';
+    } else if (!res.matches.length){
+      list.innerHTML = '<div class="nm-empty">' + (pat ? "مفيش أي مطابقة بالنمط ده." : "لسه مفيش نمط. اكتب نمط فوق.") + "</div>";
+    } else {
+      var html = "", limit = Math.min(res.matches.length, 100);
+      for (var j = 0; j < limit; j++){
+        var m = res.matches[j];
+        html += '<div class="nm-item"><div class="ix">' + (j + 1) + "</div><div>" +
+          '<div class="mt">' + (m.value === "" ? "(فاضية)" : esc(m.value)) + "</div>";
+        if (m.groups.length){
+          var parts = [];
+          for (var q = 0; q < m.groups.length; q++){
+            parts.push("<b>$" + (q + 1) + "</b> " + (m.groups[q] === null ? "(مفيش)" : esc(m.groups[q])));
+          }
+          html += '<div class="gr">' + parts.join("  ·  ") + "</div>";
+        }
+        html += '<div class="gr">index ' + m.index + " · طول " + m.length + "</div></div></div>";
+      }
+      if (res.matches.length > limit) html += '<div class="nm-empty">فيه ' + (res.matches.length - limit) + " مطابقة كمان مش معروضة.</div>";
+      list.innerHTML = html;
+    }
+
+    $("metaNote").textContent = "الخيارات: " + (res.flags || "بدون") + " · عدد المطابقات: " + res.matches.length +
+      " · عدد حروف النص: " + Array.from(txt).length;
+    save();
+    return res;
+  }
+
+  /* ---------- cheat sheet ---------- */
+  var CHEAT = [
+    ["\\d", "رقم من 0 لـ 9"], ["\\w", "حرف أو رقم أو شرطة سفلية"], ["\\s", "مسافة أو سطر جديد"],
+    ["\\d+", "أرقام متتالية"], ["[أ-ي]", "حرف عربي واحد"], ["[a-z]+", "حروف إنجليزي متتالية"],
+    ["^...$", "من أول السطر لآخره"], ["( )", "مجموعة بتتلتقط"], ["(?: )", "مجموعة من غير التقاط"],
+    ["*", "صفر أو أكتر"], ["+", "واحد أو أكتر"], ["?", "صفر أو واحد"],
+    ["{3}", "بالظبط 3 مرات"], ["{2,5}", "من 2 لـ 5"], ["|", "أو"],
+    ["\\b", "حد الكلمة"], ["[^ ]", "أي حاجة ما عدا المسافة"]
+  ];
+  function paintCheat(){
+    var html = "";
+    for (var i = 0; i < CHEAT.length; i++){
+      html += '<div class="nm-item" style="cursor:pointer" data-code="' + esc(CHEAT[i][0]) + '">' +
+        '<div class="ix">+</div><div><div class="mt">' + esc(CHEAT[i][0]) + "</div>" +
+        '<div class="gr" style="direction:rtl;text-align:right">' + esc(CHEAT[i][1]) + "</div></div></div>";
+    }
+    $("cheatBox").innerHTML = html;
+  }
+  $("cheatBox").addEventListener("click", function(e){
+    var it = e.target.closest("[data-code]");
+    if (!it) return;
+    var code = it.getAttribute("data-code");
+    var el = $("patIn");
+    el.value = el.value + code;
+    el.focus();
+    render(); beep(620, 0.06, "triangle", 0.03);
+  });
+
+  /* ---------- events ---------- */
+  var tId = null;
+  function schedule(){ if (tId) clearTimeout(tId); tId = setTimeout(function(){ render(); tId = null; }, 160); }
+  $("patIn").addEventListener("input", schedule);
+  $("txtIn").addEventListener("input", schedule);
+  ["fg", "fi", "fm", "fs"].forEach(function(id){
+    $(id).addEventListener("change", function(){ render(); beep(520, 0.05, "triangle", 0.03); });
+  });
+  $("runBtn").addEventListener("click", function(){ render(); beep(700, 0.08); });
+  $("clearBtn").addEventListener("click", function(){
+    $("patIn").value = ""; $("txtIn").value = ""; render(); beep(260, 0.1, "square", 0.03);
+  });
+  $("copyBtn").addEventListener("click", function(){
+    if (!last) render();
+    var lines = ["نمط · Eng Amer Karim · AK125", "pattern: /" + $("patIn").value + "/" + (last.flags || ""), ""];
+    if (last.error){ lines.push("error: " + last.error); }
+    else if (!last.matches.length){ lines.push("مفيش مطابقات"); }
+    else {
+      for (var i = 0; i < last.matches.length; i++){
+        var m = last.matches[i];
+        lines.push((i + 1) + ") " + JSON.stringify(m.value) + " @ " + m.index +
+          (m.groups.length ? "  groups: " + JSON.stringify(m.groups) : ""));
+      }
+    }
+    copyText(lines.join("\n"));
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    $("patIn").value = "\\d+";
+    $("txtIn").value = "order 42 total 1050\nكود 7 وسعر 350\nرقم الهاتف 01012345678";
+    $("fg").checked = true; $("fi").checked = false; $("fm").checked = false; $("fs").checked = false;
+    render(); beep(780, 0.1, "triangle");
+    document.getElementById("matches").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); render(); beep(700, 0.08); return; }
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    if (e.key === "m" || e.key === "M"){ sndBtn.click(); }
+  });
+
+  /* ---------- boot ---------- */
+  var saved = load();
+  if (saved){
+    $("patIn").value = saved.pat || "";
+    $("txtIn").value = saved.txt || "";
+    var f = saved.f || {};
+    $("fg").checked = f.g !== false;
+    $("fi").checked = !!f.i;
+    $("fm").checked = !!f.m;
+    $("fs").checked = !!f.s;
+    if (typeof saved.muted === "boolean") state.muted = saved.muted;
+  } else {
+    $("fg").checked = true;
+  }
+  paintCheat();
+  paintSound();
+  render();
+
+  window.__namat = {
+    run: run,
+    flagsOf: flagsOf,
+    state: state,
+    render: function(){ return render(); },
+    cheatCount: CHEAT.length,
+    version: "1.0"
+  };
+})();
+</script>
+</body>
+</html>
